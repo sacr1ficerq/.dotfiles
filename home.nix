@@ -1,9 +1,14 @@
-{ pkgs, ...}: {
+{ pkgs, nixgl, config, ...}: {
     home.username = "cloexec";
     home.homeDirectory = "/home/cloexec";
     home.stateVersion = "26.11"; # intial
     
     programs.home-manager.enable = true;
+
+    targets.genericLinux.nixGL = {
+        packages = nixgl.packages.${pkgs.stdenv.hostPlatform.system};
+        defaultWrapper = "nvidia"; 
+    };
 
     home.packages = with pkgs; [
         ripgrep
@@ -17,6 +22,8 @@
     
     programs.alacritty = {
         enable = true;
+
+        package = config.lib.nixGL.wrap pkgs.alacritty;
         settings = {
             window = {
                 padding = { x = 12; y = 12; };
