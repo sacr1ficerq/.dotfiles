@@ -18,6 +18,7 @@
         vim
         wget
         curl
+	    nerd-fonts.jetbrains-mono
     ];
     
     programs.alacritty = {
@@ -56,4 +57,10 @@
             };
         };
     };
+
+    programs.neovim = {
+        enable = true;
+        defaultEditor = true;
+    };
+    xdg.configFile."nvim".source = ./nvim-dotfiles;
 }
